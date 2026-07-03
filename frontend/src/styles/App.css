@@ -1,0 +1,251 @@
+/* Mobile-first responsive design */
+
+:root {
+  --primary-color: #2c3e50;
+  --secondary-color: #3498db;
+  --success-color: #27ae60;
+  --danger-color: #e74c3c;
+  --warning-color: #f39c12;
+  --light-bg: #f5f5f5;
+  --border-color: #ddd;
+  --text-color: #333;
+  --spacing: 1rem;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background-color: var(--light-bg);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+/* Face Login */
+.face-login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: var(--spacing);
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+}
+
+.face-login-container h1 {
+  color: white;
+  margin-bottom: 2rem;
+  font-size: 1.8rem;
+}
+
+.camera-container {
+  background: white;
+  border-radius: 12px;
+  padding: var(--spacing);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  max-width: 320px;
+  width: 100%;
+}
+
+.video-stream {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: var(--spacing);
+  background: #000;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing);
+}
+
+/* Buttons */
+.btn-primary,
+.btn-secondary {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background-color: var(--secondary-color);
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #2980b9;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background-color: var(--border-color);
+  color: var(--text-color);
+}
+
+.btn-secondary:hover {
+  background-color: #ccc;
+}
+
+.btn-logout {
+  background-color: var(--danger-color);
+  color: white;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
+
+/* App Layout */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-header {
+  background: var(--primary-color);
+  color: white;
+  padding: 1.5rem var(--spacing);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.app-header h1 {
+  font-size: 1.5rem;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+}
+
+.user-info .cooperative {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.app-nav {
+  background-color: white;
+  border-bottom: 1px solid var(--border-color);
+  overflow-x: auto;
+  position: sticky;
+  top: 0;
+}
+
+.app-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  padding: 0 var(--spacing);
+  overflow-x: auto;
+}
+
+.app-nav a {
+  display: block;
+  padding: 1rem;
+  color: var(--text-color);
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.3s ease;
+}
+
+.app-nav a:hover {
+  border-bottom-color: var(--secondary-color);
+  color: var(--secondary-color);
+}
+
+.app-main {
+  flex: 1;
+  padding: var(--spacing);
+}
+
+.placeholder {
+  text-align: center;
+  padding: 3rem var(--spacing);
+  color: #888;
+  font-size: 1.2rem;
+}
+
+/* Tablet and larger screens */
+@media (min-width: 768px) {
+  .app-header {
+    padding: 2rem 2rem;
+  }
+
+  .app-header h1 {
+    font-size: 2rem;
+  }
+
+  .camera-container {
+    max-width: 400px;
+  }
+
+  .app-nav ul {
+    padding: 0 2rem;
+  }
+
+  .app-main {
+    padding: 2rem;
+  }
+}
+
+/* Desktop screens */
+@media (min-width: 1024px) {
+  .app-container {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+  }
+
+  .app-header {
+    grid-column: 1 / -1;
+  }
+
+  .app-nav {
+    grid-row: 2 / -1;
+    border-bottom: none;
+    border-right: 1px solid var(--border-color);
+    position: sticky;
+    height: fit-content;
+  }
+
+  .app-nav ul {
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+  }
+
+  .app-nav a {
+    border-bottom: none;
+    border-right: 3px solid transparent;
+    padding: 0.75rem 1.5rem;
+  }
+
+  .app-nav a:hover {
+    border-bottom: none;
+    border-right-color: var(--secondary-color);
+  }
+
+  .app-main {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}

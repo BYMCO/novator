@@ -1,0 +1,81 @@
+# Environment
+.env.local
+.env.*.local
+.env
+
+# Dependencies
+vendor/
+node_modules/
+composer.lock
+package-lock.json
+yarn.lock
+
+# Build artifacts
+var/
+public/bundles/
+public/js/
+public/css/
+dist/
+build/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+.sublime-project
+.sublime-workspace
+
+# OS
+Thumbs.db
+.env
+.DS_Store
+*.pem
+*.key
+*.crt
+
+# Logs
+*.log
+logs/
+
+# Cache
+.cache/
+.eslintcache
+
+# Tests
+coverage/
+phpunit.xml
+.phpunit.result.cache
+
+# Frontend
+frontend/dist/
+frontend/.parcel-cache/
+
+# Docker
+.docker/
+docker-compose.override.yml
+
+# MySQL
+mysql_data/
+*.sql~
+
+###> symfony/framework-bundle ###
+/.env.local
+/.env.local.php
+/.env.*.local
+/config/secrets/prod/prod.decrypt.private.php
+/public/bundles/
+/var/
+/vendor/
+###< symfony/framework-bundle ###
+
+###> lexik/jwt-authentication-bundle ###
+/config/jwt/*.pem
+###< lexik/jwt-authentication-bundle ###
+
+###> phpunit/phpunit ###
+/phpunit.xml
+.phpunit.result.cache
+###< phpunit/phpunit ###
